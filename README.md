@@ -2,6 +2,19 @@
 
 Comprehensive documentation for the Lite LLM multi-crate implementation.
 
+## Status
+**v0.2.0 -- Production Ready**
+
+Lite LLM has reached production-ready status with real backend implementations replacing all in-memory and stub systems:
+
+- **gRPC transport** for distributed node-to-node communication (tokio + tonic)
+- **AES-256-GCM encryption** for data-at-rest with SHA-256/512 integrity and Ed25519 signatures
+- **Async storage backends** supporting local filesystem, AWS S3, GCS, and MinIO
+- **CUDA GPU backend** with cuBLAS-accelerated tensors, RoPE, RMSNorm, SwiGLU, and GQA
+- **Async training loop** with distributed checkpointing, AMP, and cluster orchestration
+
+See [Production Backends](deployment/production-backends.md) for configuration details.
+
 ## Scope
 This repository documents the implementation spanning:
 
@@ -34,6 +47,9 @@ Optional specs `SPEC-061` to `SPEC-075` are intentionally out of scope for this 
 
 ### Recovery
 - [Recovery Playbook](recovery/recovery-playbook.md)
+
+### Deployment
+- [Production Backends](deployment/production-backends.md)
 
 ### Reference
 - [Crate Catalog](reference/crate-catalog.md)
