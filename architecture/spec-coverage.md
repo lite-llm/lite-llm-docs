@@ -27,7 +27,7 @@ Each required spec is mapped to:
 
 ### Distributed
 - `lite-llm-distributed`: `SPEC-011` to `SPEC-020`
-  - Modules: `collective_ops`, `collectives`, `consensus`, `error`, `fault_tolerance`, `grpc_transport`, `parallelism`, `transport`
+  - Modules: `collective_ops`, `collectives`, `consensus`, `error`, `fault_tolerance`, `grpc_client`, `grpc_service`, `grpc_transport`, `parallelism`, `proto`, `transport`
 
 ### Storage
 - `lite-llm-storage`: `SPEC-021` to `SPEC-030`
@@ -39,7 +39,7 @@ Each required spec is mapped to:
 
 ### Inference
 - `lite-llm-inference`: `SPEC-041` to `SPEC-050`
-  - Modules: `checkpoint`, `cost_adaptive`, `engine`, `error`, `gpu_backend`, `kv_cache`, `model`, `modern_layers`, `pipeline`, `prefetch`, `sampler`, `streaming`, `telemetry`, `tenant`, `tierset_selection`, `tokenizer`, `types`
+  - Modules: `checkpoint`, `cost_adaptive`, `engine`, `error`, `gpu_backend`, `kv_cache`, `model`, `modern_layers`, `pipeline`, `prefetch`, `prometheus_exporter`, `sampler`, `streaming`, `telemetry`, `tenant`, `tierset_selection`, `tokenizer`, `types`
 
 ### Security
 - `lite-llm-security`: `SPEC-051` to `SPEC-060`
@@ -51,10 +51,13 @@ The following modules were added in v0.2.0 and are covered by the existing spec 
 | Module | Crate | Spec Domain |
 |--------|-------|-------------|
 | `grpc_transport` | lite-llm-distributed | SPEC-015 (transport) |
+| `grpc_client` | lite-llm-distributed | SPEC-015 (transport) |
+| `grpc_service` | lite-llm-distributed | SPEC-015 (transport) |
 | `cloud_backend` | lite-llm-storage | SPEC-023 (checkpoint persistence) |
 | `gpu_training` | lite-llm-training | SPEC-033 (optimization) |
 | `gpu_backend` | lite-llm-inference | SPEC-043 (routing pipeline) |
 | `modern_layers` | lite-llm-inference | SPEC-043 (routing pipeline) |
+| `prometheus_exporter` | lite-llm-inference | SPEC-048 (telemetry) |
 | `encryption` (upgraded) | lite-llm-security | SPEC-055 (encryption) |
 | `integrity` (upgraded) | lite-llm-security | SPEC-051 (integrity) |
 | `async_training` | lite-llm | SPEC-001 (lifecycle) |

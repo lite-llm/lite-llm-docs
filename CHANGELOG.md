@@ -14,10 +14,10 @@ All notable documentation changes for `lite-llm-docs` are recorded in this file.
 
 ### Changed
 - **lite-llm-runtime**: Added async process lifecycle (`AsyncRuntimeLifecycle`) and async routing with serde-serializable representations. New modules: `async_process`, `async_routing`.
-- **lite-llm-distributed**: Added `grpc_transport` module with `AsyncTransport` trait, `GrpcTransport`, and `GrpcTransportConfig`. Feature flag `grpc-transport` enables tonic/prost.
+- **lite-llm-distributed**: Added `grpc_transport` module with `AsyncTransport` trait, `GrpcTransport`, and `GrpcTransportConfig`. Added `grpc_client` module with `GrpcTransportClient` for connection pooling and retry logic. Added `grpc_service` module with `GrpcServiceImpl` and `TransportState` for gRPC server handling. Feature flag `grpc-transport` enables tonic/prost.
 - **lite-llm-storage**: Added `cloud_backend` module with `AsyncBackend` trait, `FilesystemBackend`, and `S3Backend`. Feature flag `cloud-backends` enables AWS SDK.
-- **lite-llm-training**: Added `gpu_training` module with `GpuTrainingStep` (AMP), async checkpoint I/O, and `TrainingMetrics`.
-- **lite-llm-inference**: Added `gpu_backend` module with CUDA `Tensor`, `GpuDeviceManager`, `CublasHandle`. Added `modern_layers` module with RoPE, RMSNorm, SwiGLU, GQA, and `ModernFeedForward`. Feature flag `cuda` enables cudarc.
+- **lite-llm-training**: Added `gpu_training` module with `GpuTrainingStep` (AMP), async checkpoint I/O, and `TrainingMetrics`. Added `trainer` module with core training primitives.
+- **lite-llm-inference**: Added `gpu_backend` module with CUDA `Tensor`, `GpuDeviceManager`, `CublasHandle`. Added `modern_layers` module with RoPE, RMSNorm, SwiGLU, GQA, and `ModernFeedForward`. Added `prometheus_exporter` module with `Counter`, `Gauge`, `Histogram`, and `render_metrics()`. Feature flag `cuda` enables cudarc.
 - **lite-llm-security**: Replaced XOR-stream cipher with AES-256-GCM authenticated encryption. Replaced FNV hash with SHA-256/SHA-512. Added Ed25519 manifest signing. New types: `SecureModelManifest`, `SecureModelLoader`, `SignatureVerifier`, `Ed25519KeyPair`.
 - **lite-llm**: Added `async_training` module with `AsyncTrainingHandle`, `AsyncInferenceHandle`, and `ClusterOrchestrator`.
 - Crate catalog updated with dependencies, feature flags, module listings, and test counts for all crates.

@@ -18,13 +18,13 @@ See [Production Backends](deployment/production-backends.md) for configuration d
 ## Scope
 This repository documents the implementation spanning:
 
-- `lite-llm-runtime` (SPEC-001 to SPEC-010)
-- `lite-llm-distributed` (SPEC-011 to SPEC-020)
-- `lite-llm-storage` (SPEC-021 to SPEC-030)
-- `lite-llm-training` (SPEC-031 to SPEC-040)
-- `lite-llm-inference` (SPEC-041 to SPEC-050)
-- `lite-llm-security` (SPEC-051 to SPEC-060)
-- `lite-llm` orchestrator integration crate and release compliance gate
+- `lite-llm-runtime` (SPEC-001 to SPEC-010) — async process lifecycle, async routing
+- `lite-llm-distributed` (SPEC-011 to SPEC-020) — gRPC transport, collective ops, consensus
+- `lite-llm-storage` (SPEC-021 to SPEC-030) — async backends (filesystem, S3/GCS/MinIO)
+- `lite-llm-training` (SPEC-031 to SPEC-040) — GPU training ops, AMP, distributed checkpointing
+- `lite-llm-inference` (SPEC-041 to SPEC-050) — GPU backend, modern layers (RoPE, RMSNorm, SwiGLU, GQA), Prometheus exporter
+- `lite-llm-security` (SPEC-051 to SPEC-060) — AES-256-GCM, SHA-256/512, Ed25519, zeroization
+- `lite-llm` orchestrator integration crate and release compliance gate — async training handles, cluster orchestrator
 
 Optional specs `SPEC-061` to `SPEC-075` are intentionally out of scope for this documentation set unless explicitly requested.
 

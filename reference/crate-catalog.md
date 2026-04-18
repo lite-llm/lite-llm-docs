@@ -48,7 +48,7 @@
 **Feature flags:**
 - `grpc-transport` (optional) -- enables tonic/prost for gRPC node-to-node communication
 
-**Modules:** `collective_ops`, `collectives`, `consensus`, `error`, `fault_tolerance`, `grpc_transport`, `parallelism`, `transport`
+**Modules:** `collective_ops`, `collectives`, `consensus`, `error`, `fault_tolerance`, `grpc_client`, `grpc_service`, `grpc_transport`, `parallelism`, `proto`, `transport`
 
 **Test modules:** 8 (parallelism, fault_tolerance, collective_ops, grpc_transport, transport, collectives, consensus, error)
 
@@ -107,7 +107,7 @@
 **Feature flags:**
 - `cuda` (optional) -- enables cudarc with cublas for CUDA-accelerated tensor operations
 
-**Modules:** `checkpoint`, `cost_adaptive`, `engine`, `error`, `gpu_backend`, `kv_cache`, `model`, `modern_layers`, `pipeline`, `prefetch`, `sampler`, `streaming`, `telemetry`, `tenant`, `tierset_selection`, `tokenizer`, `types`
+**Modules:** `checkpoint`, `cost_adaptive`, `engine`, `error`, `gpu_backend`, `kv_cache`, `model`, `modern_layers`, `pipeline`, `prefetch`, `prometheus_exporter`, `sampler`, `streaming`, `telemetry`, `tenant`, `tierset_selection`, `tokenizer`, `types`
 
 **Test modules:** 16 (prefetch, checkpoint, tokenizer, kv_cache, model, tierset_selection, engine, telemetry, tenant, sampler, modern_layers, gpu_backend, cost_adaptive, streaming, types, pipeline)
 
